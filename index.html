@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>¿Quién no me sigue?</title>
+    <meta
+      name="description"
+      content="Descubrí quién no te sigue en Instagram a partir del archivo oficial de tus datos. Funciona sin conexión y sin pedir tu contraseña."
+    />
+    <meta name="theme-color" content="#d6336c" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>¿Quién no me sigue?</h1>
+        <p class="lead">
+          Compará tus seguidores y las cuentas que seguís en Instagram usando el archivo oficial que
+          te da Instagram.
+        </p>
+        <ul class="badges" aria-label="Garantías de privacidad">
+          <li class="badge">✓ Funciona sin internet</li>
+          <li class="badge">✓ No pide tu contraseña</li>
+          <li class="badge">✓ Tus datos no salen de tu computadora</li>
+        </ul>
+      </header>
+
+      <main>
+        <section id="load-view" aria-labelledby="load-title">
+          <h2 id="load-title" class="sr-only">Cargar tus datos</h2>
+          <div class="card">
+            <details>
+              <summary>¿Cómo consigo el archivo de Instagram?</summary>
+              <ol>
+                <li>
+                  En Instagram, entrá a
+                  <b
+                    >Configuración → Centro de cuentas → Tu información y permisos → Descargar tu
+                    información</b
+                  >.
+                </li>
+                <li>
+                  Elegí <b>Descargar o transferir información</b> → tu cuenta →
+                  <b>Parte de tu información</b>.
+                </li>
+                <li>Marcá solo <b>Seguidores y seguidos</b>.</li>
+                <li>
+                  Elegí <b>Descargar en el dispositivo</b>, período <b>Desde el principio</b> y
+                  formato <b>JSON</b> (HTML también funciona).
+                </li>
+                <li>
+                  Cuando Instagram te avise por mail que está listo, descargá el archivo
+                  <b>.zip</b> y cargalo acá abajo.
+                </li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="drop" id="drop-zone">
+              <strong>Arrastrá acá el ZIP de Instagram</strong>
+              <p class="hint">
+                o los archivos <code>followers_1.json</code> y <code>following.json</code>
+              </p>
+              <div class="btns">
+                <button class="primary" type="button" data-pick="zip">Elegir archivo ZIP</button>
+                <button type="button" data-pick="files">Elegir archivos JSON / HTML</button>
+                <button type="button" data-pick="folder">Elegir carpeta descomprimida</button>
+              </div>
+              <input type="file" id="input-zip" accept=".zip,application/zip" multiple hidden />
+              <input type="file" id="input-files" accept=".json,.html,.htm,.zip" multiple hidden />
+              <input type="file" id="input-folder" webkitdirectory multiple hidden />
+            </div>
+            <div id="load-message" class="msg" role="alert" hidden></div>
+          </div>
+        </section>
+
+        <section id="result-view" aria-labelledby="result-title" hidden>
+          <h2 id="result-title" class="sr-only">Resultados</h2>
+          <div class="stats" id="stats"></div>
+
+          <div class="toolbar">
+            <input
+              type="search"
+              id="search"
+              placeholder="Buscar usuario…"
+              aria-label="Buscar usuario"
+            />
+            <select id="sort" aria-label="Ordenar">
+              <option value="newest">Más recientes primero</option>
+              <option value="oldest">Más antiguos primero</option>
+              <option value="alphabetical">Alfabético (A → Z)</option>
+            </select>
+            <label class="check"
+              ><input type="checkbox" id="hide-reviewed" /> Ocultar revisados</label
+            >
+          </div>
+          <div class="toolbar">
+            <button type="button" id="export-csv">⬇ Exportar CSV</button>
+            <button type="button" id="copy-list">Copiar usuarios</button>
+            <button type="button" id="reset">Cargar otro archivo</button>
+          </div>
+
+          <div class="meta">
+            <span id="count-line" aria-live="polite"></span><span id="reviewed-line"></span>
+          </div>
+          <ul class="list" id="list"></ul>
+          <div class="more"><button type="button" id="show-more" hidden></button></div>
+
+          <div id="deleted-message" class="msg warn" hidden></div>
+
+          <p class="tip">
+            <strong>Consejo:</strong> si vas a dejar de seguir a muchas cuentas, hacelo de a poco
+            (unas decenas por día). Hacerlo de golpe puede hacer que Instagram limite tu cuenta.
+            Tené en cuenta también que muchas cuentas de famosos, marcas y medios no siguen a casi
+            nadie.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        Esta página no se conecta a internet: todo el análisis ocurre dentro de tu navegador.
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

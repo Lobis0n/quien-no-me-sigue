@@ -1,0 +1,14 @@
+name: Proponer una mejora
+description: Una idea para que la herramienta sea más útil
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué te gustaría que haga?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: ¿Para qué te serviría?

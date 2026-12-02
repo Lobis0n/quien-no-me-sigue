@@ -1,0 +1,31 @@
+name: Release
+
+# Al subir un tag vX.Y.Z se publica un Release con el archivo HTML listo para descargar.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - name: Preparar archivo descargable
+        run: cp dist/index.html quien-no-me-sigue.html
+      - name: Crear Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" quien-no-me-sigue.html
+          --title "$GITHUB_REF_NAME"
+          --generate-notes

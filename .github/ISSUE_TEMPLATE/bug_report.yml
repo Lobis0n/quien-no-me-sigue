@@ -1,0 +1,31 @@
+name: Reportar un problema
+description: Algo no funciona como debería
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **No adjuntes tu ZIP de Instagram ni nombres de usuario reales.** Si hace falta un ejemplo, usá `npm run demo:export` o reemplazá los usuarios por inventados.
+  - type: textarea
+    id: what
+    attributes:
+      label: ¿Qué pasó?
+      description: Contá qué hiciste, qué esperabas y qué pasó en cambio.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Navegador y sistema
+      placeholder: Chrome 131 en Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Formato de la exportación
+      options: [JSON, HTML, No sé]
+  - type: textarea
+    id: message
+    attributes:
+      label: Mensaje de error (si apareció)
